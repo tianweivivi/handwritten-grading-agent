@@ -1,8 +1,10 @@
-# Handwritten Lab Report Grading Agent
+# Handwritten Report Grading Agent
 
-Grade scanned, handwritten student lab reports against your own marking scheme — per-point scores, evidence-linked judgments, bilingual feedback, and an interactive review site where every score can be checked against the original page and edited.
+Grade any scanned, handwritten student report against your own marking scheme — per-point scores, evidence-linked judgments, bilingual feedback, and an interactive review site where every score can be checked against the original page and edited.
 
-**The AI never invents the standard.** Your rubric (a plain-text `.tex` file you already use) drives every judgment; the model only finds evidence in the student's handwriting. Every uncertain judgment is flagged for you, and every score stays editable with a full audit trail.
+**It is not tied to physics lab reports.** Any hand-written assessment works — lab reports, homework, field notes, open-book answers, problem sets — as long as you can describe your expectations in a clear `.tex` rubric (the plain-text file you already use for the official solution). One rubric file per assessment; the same agent grades all of them.
+
+**The AI never invents the standard.** Your rubric drives every judgment; the model only finds evidence in the student's handwriting. Every uncertain judgment is flagged for you, and every score stays editable with a full audit trail.
 
 ---
 
@@ -53,6 +55,7 @@ Your API key is read from an environment variable, a local `.env` file, or `~/.c
 
 ### 它能做什么
 
+- **不限于物理实验报告**：任何手写作业都可以——实验报告、课后作业、野外记录、开卷作答、习题集……只要评分标准能用清晰的 `.tex` 评分点文件（也就是教师写官方答案用的那种纯文本文件）描述，批改 agent 就能批。每个实验/作业准备一份评分标准文件即可，同一套 agent 批所有作业。
 - 一人一份手写报告扫描 PDF → 每个评分点的得分、失分原因、总分，以及给学生的**中英双语反馈文档**（先表扬优点 → 逐条失分点与修改建议 → 注意事项 → 鼓励结语）。
 - 本地**可视化复核台**：搜索学生、点击任意评分点，右侧直接显示原始报告页面；可筛选"只看扣分点 / 只看待复核"，**改分带备注**，总分、反馈文档、成绩表即时联动更新，原始分数永久保留。
 - **模型无关**：任何挂在 OpenAI 兼容 API 或 Anthropic 上的视觉模型（GPT、Claude、Kimi、DeepSeek、本地模型均可）；可配置为自动跟随 Codex CLI 的模型设置。
