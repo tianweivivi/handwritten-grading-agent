@@ -43,7 +43,6 @@ deploy.sh          one-command setup for macOS / Linux
 config.example.yaml  model + grading configuration (no secrets)
 USAGE.md           full user guide (bilingual)
 QUICKSTART.md      one-page quick start (bilingual)
-intro-5min-en.md   a ready-to-present 5-minute introduction script
 LICENSE            MIT
 ```
 
