@@ -1,0 +1,16 @@
+# 模型配置：换模型/换厂商只需改这里
+model:
+  provider: openai_compat      # openai_compat | anthropic | mock
+  base_url: https://api.moonshot.cn/v1   # 任意 OpenAI 兼容端点；本地 vLLM/Ollama 填 http://localhost:8000/v1
+  api_key_env: MOONSHOT_API_KEY          # 密钥从环境变量读取，不写进配置文件
+  model: kimi-latest                     # 必须是视觉模型
+  params:
+    temperature: 0.2
+  timeout: 300
+
+# 评分公司为参数
+grading:
+  strictness: lenient    # lenient 从宽（默认）| strict 从严；可在提示词模板中查看具体口径
+  image_max_side: 1600   # 页面图像长边压缩到该值（px），控制 token 成本
+  max_tokens: 8192       # 单次评分的最大输出
+  json_mode: true        # OpenAI 兼容端的 json_object 模式；不支持的端点改 false

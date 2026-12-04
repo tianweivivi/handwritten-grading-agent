@@ -1,0 +1,27 @@
+# ============================================================
+# 安全策略：默认忽略所有文件，只放行发布白名单。
+# 即使以后把 PDF 成绩、grading_out 误拷进这个文件夹，也不会被提交。
+# ============================================================
+
+# 先忽略一切 / ignore everything by default
+*
+!*/
+
+# 放行发布文件 / allowlist release files
+!grader/**
+!README.md
+!USAGE.md
+!QUICKSTART.md
+!deploy.bat
+!deploy.sh
+!config.example.yaml
+!config.mock.json
+!answers-Lab*.tex
+!intro-5min-en.md
+!LICENSE
+!.gitignore
+
+# 再放行回来的目录里，这些永远忽略 / always exclude build artifacts
+__pycache__/
+*.pyc
+.grader-cache/

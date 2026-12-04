@@ -1,0 +1,1 @@
+{"model": {"provider": "mock"}, "grading": {"image_max_side": 800, "max_tokens": 4096, "json_mode": false}}

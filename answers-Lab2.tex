@@ -1,0 +1,395 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{left=2cm,right=2cm,top=1.5cm,bottom=4cm}
+\usepackage{amsmath, amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{2cm}
+\fancyhead[C]{\includegraphics[height=1.3cm]{logo_small.png}}
+\fancyfoot[C]{\thepage}
+
+% Marking point marker
+\newcommand{\pt}[1]{\textcolor{blue!60!black}{\textbf{[#1]}}}
+\newcommand{\mk}[1]{\textbf{[#1 marks]}}
+
+\title{PHY104 Experiment 2: Moment of Inertia \\ \large Model Answers and Detailed Marking Scheme}
+\date{}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{fancy}
+
+\noindent\textbf{How to use this document.} For each task the \textbf{model answer} is given first, followed by the \textbf{marking points} (independently creditable scoring points). Example data are used throughout; \emph{students must substitute their own measured values} -- the numerical answers below are illustrative, but the method, structure and physics are what earn the marks.
+
+\subsection*{General leniency rules (apply to every item below)}
+\begin{itemize}
+    \item \textbf{Benefit of the doubt.} If a response is ambiguous, incomplete or poorly worded but contains a recognisably correct idea, award the mark. Do not require the exact wording of the model answer.
+    \item \textbf{Method over arithmetic.} A correct method with a numerical slip loses \emph{at most one} mark for that item; a correct final value obtained by a slightly different (but valid) route earns full marks.
+    \item \textbf{Own data accepted.} Any result consistent with the student's own measurements is acceptable, even if it differs noticeably from the illustrative numbers here. Numerical answers within roughly \SI{5}{\percent} of what their data imply should not be penalised.
+    \item \textbf{No penalty for using the guide.} Reproducing or paraphrasing the preparation guide / lab manual is acceptable; do \emph{not} withhold marks simply because an answer is not phrased in the student's own words.
+    \item \textbf{Generous error carried forward (ECF).} A value propagated from an earlier mistake earns full method marks later.
+    \item \textbf{Alternatives accepted.} Where a marking point lists several acceptable routes, any one of them earns the mark; the list is illustrative, not exhaustive.
+    \item \textbf{Units and significant figures.} A stated unit is sufficient; it need not be an SI unit. Intermediate working is not assessed for significant figures. Only when a final result is quoted together with an uncertainty should the result and its uncertainty be reported to matching decimal places/significant precision. Minor or occasional lapses are handled once, in the presentation section (Section~\ref{sec:presentation}), and should not be deducted again item by item.
+    \item \textbf{Borderline cases round up.} If a script sits between two marks on an item, award the higher one.
+\end{itemize}
+
+\noindent\textbf{Example dataset used in these model answers} ($g = \SI{9.81}{\meter\per\second\squared}$, preset count $n = 20$):
+
+\begin{table}[H]
+\centering
+\caption{Example measurements. Estimated measurement uncertainties: masses $\Delta M = \SI{0.1}{\g}$ (balance); lengths $\Delta a = \Delta b = \Delta D = \SI{0.05}{\cm}$ (Vernier caliper), $\Delta H = \SI{0.2}{\cm}$ (ruler); periods $\Delta T/T \approx 1\%$ (scatter of the 5 repeated timings, standard error of the mean).}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Masses & $M_0 = \SI{500}{\g}$ & $M_1 = \SI{300}{\g}$ (ring) & $2M_2 = \SI{200}{\g}$ (cylinders) \\
+Geometry & $\bar a = \SI{17.3}{\cm}$, $\bar b = \SI{17.3}{\cm}$ & $H = \SI{40.0}{\cm}$ & $D_1 = \SI{20.0}{\cm}$ \\
+Ring & $D_{\text{out}} = \SI{12.0}{\cm}$ & $D_{\text{in}} = \SI{10.0}{\cm}$ & \\
+Cylinders & $D_{\text{cylinder}} = \SI{2.00}{\cm}$ & $D_{\text{line}} = \SI{12.0}{\cm}$ & \\
+Periods & $T_0 = \SI{1.50}{\s}$ & $T_1 = \SI{1.26}{\s}$ & $T_2 = \SI{1.31}{\s}$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+Derived geometry:
+\[
+R = \frac{\sqrt3}{3}\bar a = \SI{10.0}{\cm}, \qquad r = \frac{\sqrt3}{3}\bar b = \SI{10.0}{\cm},
+\]
+$2d = D_{\text{line}} - D_{\text{cylinder}} = \SI{10.0}{\cm}$, so $d = \SI{5.0}{\cm}$.
+
+%============================================================
+\section{Objective 1: Principle and Data Recording Tables (20 marks)}
+%============================================================
+
+\textbf{Model answer (period and geometry calculations entered in the tables).} Each timing run records the total time $\bar t$ for the preset $n = 20$ cycles; the period of one oscillation is $T = 2\bar t/n$ (the timer counts half-periods in this apparatus -- follow the lab's convention). Averaging 5 repeats and dividing gives $T_0 = \SI{1.50}{\s}$, $T_1 = \SI{1.26}{\s}$, $T_2 = \SI{1.31}{\s}$. Because the three hanging points form an equilateral triangle, the circumscribed radius is
+\[
+R = \frac{\sqrt{3}}{3}\bar a = \frac{\sqrt{3}}{3}\times 17.3 = \SI{10.0}{\cm}, \qquad
+r = \frac{\sqrt{3}}{3}\bar b = \SI{10.0}{\cm},
+\]
+\[
+2d = D_{\text{line}} - D_{\text{cylinder}} = 12.0 - 2.00 = \SI{10.0}{\cm} \;\Rightarrow\; d = \SI{5.0}{\cm}.
+\]
+
+\subsection*{Table 1: Periods of oscillation \mk{10}}
+\begin{itemize}
+    \item \pt{2 marks} Masses $M_0$, $M_1$, $2M_2$ and preset count $n$ recorded; 5 timing runs for each of the three configurations. \pt{1 mark} for the masses and count; \pt{1 mark} for the complete timing runs.
+    \item \pt{2 marks} Average time $\bar t$ computed correctly from the 5 runs for each configuration. \pt{1 mark} for correct averaging method; \pt{1 mark} for all three configurations correct.
+    \item \pt{3 marks} Periods computed with the correct convention, $T = 2\bar t/n$ (sample calculation shown): $T_0$, $T_1$, $T_2$. \pt{1 mark} for the correct convention; \pt{2 marks} for all three periods correct.
+    \item \pt{3 marks} All raw and processed entries are complete, mutually consistent, and reported with units. \pt{1 mark} for complete entries; \pt{1 mark} for consistency; \pt{1 mark} for units.
+\end{itemize}
+
+\subsection*{Table 2: Geometry of the discs \mk{5}}
+\begin{itemize}
+    \item \pt{1 mark} 3 repeated readings of $D_1$, $H$, $a$, $b$ with averages.
+    \item \pt{2 marks} Correct radii $R = \frac{\sqrt3}{3}\bar a$ and $r = \frac{\sqrt3}{3}\bar b$ computed from own data (formula and substitution shown). \pt{1 mark} for each of $R$ and $r$ correctly computed with formula and substitution.
+    \item \pt{1 mark} All requested geometrical quantities ($D_1$, $H$, $a$, $b$, $R$, and $r$) are entered in the appropriate rows.
+    \item \pt{1 mark} Units are stated for the recorded quantities.
+\end{itemize}
+
+\subsection*{Table 3: Geometry of ring and cylinders \mk{5}}
+\begin{itemize}
+    \item \pt{1 mark} 3 repeated readings of $D_{\text{in}}$, $D_{\text{out}}$, $D_{\text{cylinder}}$, $D_{\text{line}}$ with averages.
+    \item \pt{2 marks} Correct offset $2d = D_{\text{line}} - D_{\text{cylinder}}$ (and $d$) computed from own data, with substitution. \pt{1 mark} for $2d$; \pt{1 mark} for $d$.
+    \item \pt{1 mark} All requested geometrical quantities are entered in the appropriate rows, including their averages.
+    \item \pt{1 mark} Units are stated for the recorded quantities.
+\end{itemize}
+
+%============================================================
+\section{Objective 2: Moment of Inertia about the Symmetry Axis (25 marks)}
+%============================================================
+
+\subsection{Task 2.1: Moment of Inertia of the Lower Disc $J_0$ \mk{5}}
+
+\textbf{Model answer.}
+\[
+J_0 = \frac{M_0\,gRr}{4\pi^2 H}\,T_0^2
+= \frac{0.500 \times 9.81 \times 0.100 \times 0.100}{4\pi^2 \times 0.400}\times 1.50^2
+= \SI{6.99e-3}{\kg\meter\squared}.
+\]
+Uncertainty estimate (dominant terms, $J \propto T^2/H$; uncertainties combined in quadrature [1]):
+\[
+\frac{\Delta J_0}{J_0} \approx \sqrt{\left(\frac{\Delta M_0}{M_0}\right)^2 + \left(\frac{\Delta R}{R}\right)^2 + \left(\frac{\Delta r}{r}\right)^2 + \left(\frac{\Delta H}{H}\right)^2 + \left(2\frac{\Delta T_0}{T_0}\right)^2}
+\]
+\[
+\approx \sqrt{(0.001)^2 + (0.01)^2 + (0.01)^2 + (0.005)^2 + (0.02)^2} \approx 2.5\%,
+\]
+so $J_0 = (7.0 \pm 0.2)\times 10^{-3}\ \si{\kg\meter\squared}$.
+
+\textbf{Marking points:}
+\begin{itemize}
+    \item \pt{1 mark} Correct formula stated.
+    \item \pt{1 mark} Full numerical substitution with consistent units.
+    \item \pt{1 mark} Correct result for own data, with a stated unit.
+    \item \pt{2 marks} Uncertainty estimate: \pt{1 mark} for identifying the dominant sources and propagating them (note the factor 2 on $\Delta T/T$ because $J\propto T^2$); \pt{1 mark} for a numerically correct propagated uncertainty with the result quoted as $J_0 \pm \Delta J_0$, using matching precision for the value and uncertainty. Award \pt{1 mark} of the two if only a qualitative estimate or a partial propagation is given.
+\end{itemize}
+
+\subsection{Task 2.2: Total Moment of Inertia with the Ring $J_1$ \mk{5}}
+
+\textbf{Model answer.}
+\[
+J_1 = \frac{(M_0+M_1)\,gRr}{4\pi^2 H}\,T_1^2
+= \frac{0.800 \times 9.81 \times 0.100 \times 0.100}{4\pi^2 \times 0.400}\times 1.26^2
+= \SI{7.89e-3}{\kg\meter\squared}.
+\]
+\textbf{Marking points:}
+\begin{itemize}
+    \item \pt{1 mark} Uses the \emph{combined} mass $(M_0 + M_1)$ -- using $M_1$ alone forfeits this point.
+    \item \pt{1 mark} Correct formula and full substitution with consistent units.
+    \item \pt{1 mark} Uses the correct period $T_1$ (with ring) and squares it.
+    \item \pt{1 mark} Numerically correct result consistent with own data; physically sensible ($J_1 > J_0$).
+    \item \pt{1 mark} Result is reported with a stated unit.
+\end{itemize}
+
+\subsection{Task 2.3: Experimental Moment of Inertia of the Ring $J_{M1}$ \mk{5}}
+
+\textbf{Model answer.}
+\[
+J_{M1} = J_1 - J_0 = 7.89\times 10^{-3} - 6.99\times 10^{-3} = \SI{9.0e-4}{\kg\meter\squared}.
+\]
+\textbf{Marking points:}
+\begin{itemize}
+    \item \pt{1 mark} Correct subtraction formula $J_{M1} = J_1 - J_0$.
+    \item \pt{2 marks} Substitution of own $J_1$ and $J_0$, with the subtraction carried out correctly.
+    \item \pt{1 mark} Correct numerical result with a stated unit.
+    \item \pt{1 mark} Correct final result clearly reported.
+\end{itemize}
+
+\subsection{Task 2.4: Theoretical Moment of Inertia of the Ring \mk{5}}
+
+\textbf{Model answer.} With $R_{\text{out}} = D_{\text{out}}/2 = \SI{6.0}{\cm}$ and $R_{\text{in}} = D_{\text{in}}/2 = \SI{5.0}{\cm}$:
+\[
+I_{\text{ring}} = \tfrac{1}{2} M_1\left(R_{\text{out}}^2 + R_{\text{in}}^2\right)
+= \tfrac{1}{2}\times 0.300 \times (0.060^2 + 0.050^2)
+= \SI{9.2e-4}{\kg\meter\squared}.
+\]
+
+\textbf{Marking points:}
+\begin{itemize}
+    \item \pt{1 mark} Correct theoretical formula for an annular ring (both radii present).
+    \item \pt{1 mark} Diameters correctly halved to radii; any units used are handled consistently.
+    \item \pt{1 mark} Full substitution shown.
+    \item \pt{1 mark} Correct numerical result from own data with unit.
+    \item \pt{1 mark} Uses $M_1$ (ring mass only), not the combined mass.
+\end{itemize}
+
+\subsection{Task 2.5: Comparison and Discussion \mk{5}}
+
+\textbf{Model answer.} The percentage difference is calculated as [1]:
+\[
+\text{percentage difference} = \frac{|J_{M1} - I_{\text{ring}}|}{I_{\text{ring}}}\times 100\%
+= \frac{|9.0 - 9.2|\times 10^{-4}}{9.2\times 10^{-4}}\times 100\% \approx 2\%.
+\]
+This lies within the estimated experimental uncertainty ($\sim$2.5\% on $J_0$; larger on the difference $J_{M1}$), so experiment and theory agree. Likely residual sources of discrepancy: imperfect centring of the ring on the axis, small-angle approximation, timing resolution, and non-uniform string lengths.
+
+\textbf{Marking points:}
+\begin{itemize}
+    \item \pt{1 mark} Percentage difference computed with the theoretical value as reference.
+    \item \pt{1 mark} Explicit statement whether the difference falls within the estimated uncertainty.
+    \item \pt{2 marks} At least two specific, plausible sources of discrepancy identified and linked to the affected quantity: \pt{1 mark} per source, up to 2 (award only \pt{1 mark} in total if the sources are generic, e.g.\ ``human error'').
+    \item \pt{1 mark} Overall conclusion on agreement, tied to the numbers.
+\end{itemize}
+
+%============================================================
+\section{Objective 3: Relation between Moment of Inertia and Mass (10 marks)}
+%============================================================
+
+\subsection{Task 3.1 \mk{5}}
+
+\textbf{Model answer.} Moment of inertia is \emph{not} simply proportional to mass when comparing different objects. From $I = \sum_i m_i r_i^2$, $I$ depends on how far each mass element sits from the axis, not just on the total mass. In this example, the disc ($M_0 = \SI{500}{\g}$) has $J_0 \approx \SI{7.0e-3}{\kg\meter\squared}$, the ring ($M_1 = \SI{300}{\g}$) has $I \approx \SI{9.2e-4}{\kg\meter\squared}$, and each cylinder ($M_2 = \SI{100}{\g}$) placed at $d = \SI{5}{\cm}$ contributes $I \approx \SI{2.6e-4}{\kg\meter\squared}$. Their different inertias per unit mass arise from their different mass distributions relative to the axis.
+
+\textbf{Marking points:}
+\begin{itemize}
+    \item \pt{1 mark} Correct qualitative answer: $I$ is not determined by mass alone.
+    \item \pt{1 mark} Explicit reference to $I = \sum m_i r_i^2$ and the role of the $r_i^2$ weighting.
+    \item \pt{2 marks} Quantitative comparison using the student's own disc/ring/cylinder values. \pt{1 mark} for using own numerical values; \pt{1 mark} for a correct comparison and interpretation.
+    \item \pt{1 mark} Statement that for a \emph{given} object (fixed shape and axis), $I$ \emph{is} proportional to mass.
+\end{itemize}
+
+\subsection{Task 3.2 \mk{5}}
+
+\textbf{Model answer.} The theoretical expressions make the mass--geometry interplay explicit:
+\[I_{\text{disk}} = \frac12 MR^2, \qquad I_{\text{ring}} = \frac12 M(R_{\text{out}}^2 + R_{\text{in}}^2), \qquad J' = \frac12 M_2 r_c^2 + M_2 d^2.\]
+Each is linear in $M$ \emph{for fixed geometry}, but the geometric factor differs per object: a ring stores its mass at large radius, so per kilogram it has a larger $I$ than a disk of the same radius, since
+\[\frac12(R_o^2+R_i^2) > \frac12 R^2\]
+for equal outer radius. Hence scaling mass at fixed shape scales $I$ proportionally; comparing across shapes it does not.
+
+\textbf{Marking points:}
+\begin{itemize}
+    \item \pt{1 mark} All three theoretical expressions quoted correctly.
+    \item \pt{2 marks} Correct interpretation: \pt{1 mark} for recognising that each expression is linear in $M$ at fixed geometry; \pt{1 mark} for recognising that the geometric factor differs between objects.
+    \item \pt{1 mark} Comparison of disk vs.\ ring geometric factors (or equivalent example).
+    \item \pt{1 mark} Reasoning linked back to the measured values from the experiment.
+\end{itemize}
+
+%============================================================
+\section{Objective 4: Verification of the Parallel Axis Theorem (20 marks)}
+%============================================================
+
+\noindent\textbf{Minimum data requirement.} The verification must use measurements at \emph{at least three different string lengths/offsets} (three corresponding values of $d$). If only one data set is measured, deduct \textbf{10 marks} from the total for Objective 4. Apply this as one overall deduction, not again under individual marking points.
+
+\subsection{Task 4.1: Experimental $J_{M2}$ \mk{5}}
+
+\textbf{Model answer.}
+\[
+J_2 = \frac{(M_0 + 2M_2)\,gRr}{4\pi^2 H}\,T_2^2
+= \frac{0.700 \times 9.81 \times 0.100 \times 0.100}{4\pi^2 \times 0.400}\times 1.31^2
+= \SI{7.46e-3}{\kg\meter\squared},
+\]
+\[
+J_{M2} = \tfrac{1}{2}\left(J_2 - J_0\right) = \tfrac{1}{2}\left(7.46 - 6.99\right)\times 10^{-3} = \SI{2.4e-4}{\kg\meter\squared}.
+\]
+\textbf{Marking points:}
+\begin{itemize}
+    \item \pt{1 mark} Combined mass $(M_0 + 2M_2)$ used in $J_2$.
+    \item \pt{1 mark} Full substitution with consistent units and correct $T_2$.
+    \item \pt{1 mark} Subtraction $J_2 - J_0$ performed and division by 2 to obtain the \emph{per-cylinder} value.
+    \item \pt{1 mark} Correct result from own data, with a stated unit.
+    \item \pt{1 mark} Result reported with a stated unit.
+\end{itemize}
+
+\subsection{Task 4.2: Theoretical Prediction \mk{5}}
+
+\textbf{Model answer.} With $r_{\text{cylinder}} = D_{\text{cylinder}}/2 = \SI{1.00}{\cm}$ and $d = \SI{5.0}{\cm}$:
+\[
+J_{M2}' = \tfrac{1}{2}M_2 r_{\text{cylinder}}^2 + M_2 d^2
+= \tfrac{1}{2}\times 0.100\times 0.0100^2 + 0.100\times 0.050^2
+\]
+\[
+= 5.0\times 10^{-6} + 2.5\times 10^{-4}
+= \SI{2.55e-4}{\kg\meter\squared}.
+\]
+Note the spin term $\frac12 M_2 r_c^2$ contributes only $\sim$2\% of the total -- the $M_2 d^2$ term dominates.
+
+\textbf{Marking points:}
+\begin{itemize}
+    \item \pt{1 mark} Correct parallel-axis expression with both terms.
+    \item \pt{1 mark} Correct $r_{\text{cylinder}} = D_{\text{cylinder}}/2$ and $d = (D_{\text{line}} - D_{\text{cylinder}})/2$, with units handled consistently.
+    \item \pt{1 mark} Full substitution shown.
+    \item \pt{1 mark} Correct numerical result with unit.
+    \item \pt{1 mark} Final result is clearly reported.
+\end{itemize}
+
+\subsection{Task 4.3: Direct Comparison \mk{5}}
+
+\textbf{Model answer.}
+\[
+\text{percentage difference} = \frac{|2.4 - 2.55|\times 10^{-4}}{2.55\times 10^{-4}}\times 100\% \approx 7\%.
+\]
+The agreement is reasonable given that $J_{M2}$ is a small difference of two large quantities ($J_2 - J_0 \approx 0.5\times 10^{-3}$ out of $\sim 7\times 10^{-3}$), which amplifies timing and levelling errors; the parallel axis theorem is supported within experimental uncertainty.
+
+\textbf{Marking points:}
+\begin{itemize}
+    \item \pt{1 mark} Percentage difference computed with the theoretical value as reference.
+    \item \pt{2 marks} Experimental and theoretical values are clearly presented for direct comparison. \pt{1 mark} for each value.
+    \item \pt{2 marks} Percentage-difference calculation is complete and numerically consistent. \pt{1 mark} for substitution; \pt{1 mark} for the result.
+\end{itemize}
+
+\subsection{Task 4.4: Graphical Verification \mk{5}}
+
+\textbf{Model answer.} Measure and calculate $J_{M2}$ for at least three different string lengths/offsets, giving three corresponding values of $d$, then plot $J_{M2}$ (y-axis) against $d^2$ (x-axis). The theorem predicts the straight line
+\[J = M_2 d^2 + \frac12 M_2 r_c^2.\]
+Draw the theoretical line over a suitable $d^2$ range and plot all three (or more) experimental points. A linear fit should yield slope $\approx \SI{0.100}{\kg}$ and intercept $\approx 5\times 10^{-6}\ \si{\kg\meter\squared}$. Compare the fit and the individual points with the theoretical line. (The physical interpretation of slope and intercept is assessed in Research Question 3.)
+
+\textbf{Marking points:}
+\begin{itemize}
+    \item \pt{1 mark} Axes correct: $J_{M2}$ vs.\ $d^2$ (not $d$), labelled with units.
+    \item \pt{1 mark} Theoretical straight line drawn correctly from
+    \[J = \frac12 M_2 r_c^2 + M_2 d^2\]
+    over a reasonable $d^2$ range (slope $M_2$, intercept $\frac12 M_2 r_c^2$).
+    \item \pt{2 marks} At least three experimental points, from three different string lengths/offsets, are plotted correctly and clearly marked. \pt{1 mark} for the three distinct $d$ values; \pt{1 mark} for correctly plotted $J_{M2}$ values.
+    \item \pt{1 mark} A linear fit is performed and its agreement with the theoretical line is discussed, with a conclusion on whether the graph supports the theorem.
+\end{itemize}
+
+%============================================================
+\section{Research Questions (15 marks)}
+%============================================================
+
+\subsection*{Q1. Equal string lengths and levelling \mk{4}}
+
+\textbf{Model answer.} The working formula
+\[J = \frac{MgRr}{4\pi^2 H}T^2\]
+assumes the lower disc hangs horizontally with the three strings equal, so that the disc rises purely vertically when twisted and the restoring torque is symmetric. If the strings are unequal or the discs not levelled, the disc tilts during oscillation: the motion is no longer pure torsion about the vertical axis (a swinging/pendulum component mixes in), the effective $H$ and the geometry $Rr$ differ from the measured values, and the oscillation is no longer the simple harmonic torsional motion assumed. This lengthens/distorts the measured period in an uncontrolled, systematic way, biasing the calculated $J$ and spoiling the comparison with theory.
+
+\textbf{Marking points:}
+\begin{itemize}
+    \item \pt{1 mark} Links equal string length / levelling to the assumptions of the working formula (horizontal disc, symmetric restoring torque, pure torsion).
+    \item \pt{1 mark} Correct consequence of a tilted disc: mixed swinging motion / changed effective geometry.
+    \item \pt{1 mark} States the effect is systematic and biases $T$ and hence $J$ (direction or uncontrolled nature noted).
+    \item \pt{1 mark} Explains how the resulting change in $T$ propagates to the calculated $J$ through $J\propto T^2$.
+\end{itemize}
+
+\subsection*{Q2. Why time 20 oscillations \mk{4}}
+
+\textbf{Model answer.} Timing many cycles divides the fixed timing uncertainty by the number of cycles. With timer resolution $\Delta t = \SI{0.01}{\s}$: timing a single oscillation of $T \approx \SI{1.5}{\s}$ gives relative uncertainty $0.01/1.5 \approx 0.7\%$; timing 20 oscillations ($t \approx \SI{30}{\s}$, same absolute resolution) gives $0.01/30 \approx 0.03\%$ per period -- about 20 times smaller. Since $J \propto T^2$, the timing contribution to $\Delta J/J$ is twice the relative period uncertainty, so the improvement matters directly for the final result.
+
+\textbf{Marking points:}
+\begin{itemize}
+    \item \pt{1 mark} Correct principle: absolute timing uncertainty is fixed, so relative uncertainty scales as $1/n$.
+    \item \pt{1 mark} Quantitative comparison with the given numbers (0.7\% vs.\ 0.03\%, factor $\sim$20).
+    \item \pt{1 mark} Correctly divides the multi-cycle time by the number of cycles to obtain the period (and its relative timing uncertainty).
+    \item \pt{1 mark} States the resulting improvement factor (about 20).
+\end{itemize}
+
+\subsection*{Q3. Slope and intercept of the $J_{M2}$ vs.\ $d^2$ plot \mk{4}}
+
+\textbf{Model answer.} From
+\[J_{M2} = M_2 d^2 + \frac12 M_2 r_{\text{cylinder}}^2:\]
+the slope equals the cylinder mass $M_2$, and the $y$-intercept equals the cylinder's own spin moment of inertia about its central axis,
+\[\frac12 M_2 r_{\text{cylinder}}^2.\] A straight-line graph based on measurements at three or more different offsets supports the parallel axis theorem.
+
+\textbf{Marking points:}
+\begin{itemize}
+    \item \pt{1 mark} Slope $= M_2$ and intercept $= \frac12 M_2 r_{\text{cylinder}}^2$ both identified.
+    \item \pt{2 marks} Correctly explains whether the observed linearity supports the theorem.
+    \item \pt{1 mark} Bases that conclusion on the graph's linear fit and agreement with the theoretical line.
+\end{itemize}
+
+\subsection*{Q4. Limitations of the small-angle approximation \mk{3}}
+
+\textbf{Model answer.} The working formula assumes the restoring torque is proportional to the twist angle (simple harmonic motion), which holds only for $\theta \lesssim 5^\circ$ (where the geometry of the tilted strings is approximately linear, $\sin\theta \approx \theta$). A much larger initial twist makes the oscillation anharmonic: the period increases with amplitude, so the measured $T$ is too large, and since $J \propto T^2$ the calculated moment of inertia is systematically overestimated. Additionally, large twists can lift/tilt the disc and make the strings slack, adding further error.
+
+\textbf{Marking points:}
+\begin{itemize}
+    \item \pt{1 mark} Identifies that SHM (linear restoring torque) is the approximation and that it fails at large angles, lengthening the period.
+    \item \pt{1 mark} Correct consequence: $T$ overestimated $\Rightarrow$ $J$ overestimated (because $J \propto T^2$), i.e.\ a systematic error.
+    \item \pt{1 mark} Explains the physical reason for the systematic effect: the restoring torque is no longer proportional to twist angle.
+\end{itemize}
+
+%============================================================
+\section{General Report Presentation (10 marks)}\label{sec:presentation}
+%============================================================
+\begin{itemize}
+    \item \pt{2 marks} Clear organization and logical flow: \pt{1 mark} for objectives, tables, and research questions answered in identifiable order; \pt{1 mark} for overall logical flow.
+    \item \pt{2 marks} Concise, precise scientific English: \pt{1 mark} for precision; \pt{1 mark} for conciseness (no irrelevant filler).
+    \item \pt{2 marks} Units are stated for reported measured and final calculated values: \pt{1 mark} for units throughout; \pt{1 mark} for consistent unit handling. Any unit is acceptable; SI units are not required.
+    \item \pt{2 marks} Where a final result and its uncertainty are quoted together, they use matching precision: \pt{1 mark} for the value; \pt{1 mark} for its uncertainty. Do not assess significant figures in intermediate working.
+    \item \pt{2 marks} Tables are clearly labelled and captioned. Do not deduct marks here for figures or graphs: their presentation is assessed only in the relevant task.
+\end{itemize}
+
+\vspace{1em}
+\noindent\textbf{Marking notes for graders:}
+\begin{itemize}
+    \item Error carried forward (ECF): an earlier wrong value propagated with correct method earns the later method marks.
+    \item ``Show your work'': a correct final answer with no demonstration earns at most half the marks for that item, per the instructions to students.
+    \item Numerical answers consistent with the student's \emph{own} data are fully acceptable; the example values above are illustrative.
+    \item Error estimation is a credited component only for Task 2.1, where it is explicitly requested. Students may include further uncertainty analysis, but it must not be required for marks elsewhere.
+    \item For Objective 4, verify that at least three different string lengths/offsets (three values of $d$) were measured. If only one data set was measured, deduct 10 marks once from the Objective 4 total.
+    \item Watch for the classic errors: using $M_1$ instead of $(M_0+M_1)$, forgetting the factor $\frac12$ in $J_{M2} = \frac12(J_2 - J_0)$, and forgetting to halve diameters into radii.
+\end{itemize}
+
+\vspace{1em}
+\noindent\textbf{References}
+\begin{itemize}
+    \item[{[1]}] I.~G. Hughes and T.~P.~A. Hase, \emph{Measurements and their Uncertainties: A Practical Guide to Modern Error Analysis}, Oxford University Press, ISBN 9780191576560.
+\end{itemize}
+
+\end{document}
