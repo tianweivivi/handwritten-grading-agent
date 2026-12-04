@@ -16,7 +16,6 @@
 !deploy.sh
 !config.example.yaml
 !config.mock.json
-!answers-Lab*.tex
 !intro-5min-en.md
 !LICENSE
 !.gitignore

@@ -20,13 +20,13 @@ pip install openai pyyaml pillow
 
 - 同一实验的报告 PDF 放一个文件夹（一人一份，如 `reports-Lab1/`）
   One folder per experiment, one PDF per student (e.g. `reports-Lab1/`)
-- 评分标准 `.tex` 放项目目录（如 `answers-Lab1.tex`）
-  The `.tex` marking scheme in the project folder (e.g. `answers-Lab1.tex`）
+- 评分标准 `.tex` 放项目目录（如 `<your-marking-scheme>.tex`）
+  The `.tex` marking scheme in the project folder (e.g. `<your-marking-scheme>.tex`）
 
 ## ③ 批改 / Grade
 
 ```bash
-python -m grader.run_batch --rubric answers-Lab1.tex --config config.yaml
+python -m grader.run_batch --rubric <your-marking-scheme>.tex --config config.yaml
 ```
 
 出现文件夹列表时输序号回车，等它跑完（每人约 1–2 分钟）。

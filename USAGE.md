@@ -79,7 +79,27 @@ grading:
 
 ---
 
-## 3. 批改一批报告 / Grading a Batch
+## 3. 评分标准 `.tex` 格式 / Marking-scheme Format
+
+解析器识别两种命令 / The parser recognizes two commands:
+
+```latex
+\subsection{Task 1.1: Pendulum period \mk{10}}   % 任务头：\mk{总分}
+% 任务的标准答案写在这里（第一个 \item 之前的普通文本）
+\item \pt{3 marks} Records at least 5 periods per timing. [-- 部分给分：3 次=1分，5 次=3分]
+\item \pt{4 marks} Uncertainty of the mean is correctly propagated.
+```
+
+- `\subsection{... \mk{K}}`（或 `\subsection*{... \mk{K}}`）= 一个任务，K 是该任务总分；任务标题到第一个 `\item` 之间的文字作为**标准答案**。
+  A task header; text between the header and the first `\item` becomes the **model answer**.
+- `\item \pt{K marks} 判据文字` = 一个评分点；判据里写 `[-- ...]` 可附加部分给分说明，会原样注入提示词。
+  A marking point; append partial-credit tiers as `[-- ...]` and they are injected into the grading prompt verbatim.
+- 其他样式的 `.tex` 需小改 `grader/rubric_parser.py`（解析警告会打印在批改开头）。
+  Other `.tex` layouts need small changes in `grader/rubric_parser.py` (parse warnings print at the start of a run).
+
+---
+
+## 4. 批改一批报告 / Grading a Batch
 
 把同一实验的报告 PDF（一人一份，文件名建议 `姓名学号.pdf`）放进一个文件夹，如 `reports-Lab1/`。评分标准用 `.tex`（或预先解析好的 `.json`）。
 
@@ -88,10 +108,10 @@ Put one PDF per student in a folder (e.g. `reports-Lab1/`). The marking scheme i
 ```bash
 # 交互模式：自动列出当前目录下所有含 PDF 的文件夹，输序号选择
 # Interactive: lists every folder containing PDFs, pick by number
-python -m grader.run_batch --rubric answers-Lab1.tex --config config.yaml
+python -m grader.run_batch --rubric <your-marking-scheme>.tex --config config.yaml
 
 # 或直接指定 / or point at it directly
-python -m grader.run_batch --pdfs reports-Lab1 --rubric answers-Lab1.tex --config config.yaml
+python -m grader.run_batch --pdfs reports-Lab1 --rubric <your-marking-scheme>.tex --config config.yaml
 ```
 
 运行中输出（全部中英双语）：
@@ -126,14 +146,14 @@ Typical output (bilingual):
 
 ---
 
-## 4. 重批与评分口径 / Re-grading & Strictness
+## 5. 重批与评分口径 / Re-grading & Strictness
 
 **只重批某个人**：删掉他的 JSON 再正常跑（其他人自动跳过）：
 **Re-grade one student**: delete their JSON and re-run (everyone else is skipped):
 
 ```powershell
 del grading_out\reports-Lab1\HaozeChen2577750.json
-python -m grader.run_batch --rubric answers-Lab1.tex --config config.yaml
+python -m grader.run_batch --rubric <your-marking-scheme>.tex --config config.yaml
 ```
 
 **重批全部**：加 `--overwrite`（会重新消耗 token，且分数可能与上次略有出入）。
@@ -147,7 +167,7 @@ python -m grader.run_batch --rubric answers-Lab1.tex --config config.yaml
 
 ---
 
-## 5. 可视化复核台 / Review Site
+## 6. 可视化复核台 / Review Site
 
 启动（支持改分保存；旧的 `python -m http.server` 只能看不能保存）：
 Start (required for saving edits; the plain `python -m http.server` is view-only):
@@ -175,7 +195,7 @@ Open `http://localhost:7100/review/` in a browser (press **Ctrl+F5** after updat
 
 ---
 
-## 6. 多个实验 / Multiple Experiments
+## 7. 多个实验 / Multiple Experiments
 
 每个实验一个报告文件夹（`reports-Lab1/`、`reports-Lab2/`……），各跑一条批改命令即可。成绩按实验分子文件夹存放，**同名学生出现在多个实验也不会互相覆盖**（常见：同一学生不同实验）。复核台下拉框切换。
 
@@ -191,7 +211,7 @@ python -m grader.retag_out --out grading_out --force     # 已有标签也重新
 
 ---
 
-## 7. 多台电脑合并 / Merging Results from Multiple Computers
+## 8. 多台电脑合并 / Merging Results from Multiple Computers
 
 每台电脑照常批改（各自的成绩互不重叠）。把其他电脑的 `grading_out` 拷到主力机，并排命名：
 
@@ -214,7 +234,7 @@ Existing students are skipped; re-running is safe (idempotent). Manual edits tra
 
 ---
 
-## 8. 双语结果 / Bilingual Output
+## 9. 双语结果 / Bilingual Output
 
 新批的成绩自动中英双语（反馈文档、复核台展示）。旧版单语成绩不用重批，跑一次补齐翻译即可（纯文本调用，费用可忽略）：
 
@@ -226,7 +246,7 @@ python -m grader.translate_out --out grading_out --config config.yaml
 
 ---
 
-## 9. 常见问题 / Troubleshooting
+## 10. 常见问题 / Troubleshooting
 
 | 问题 / issue | 处理 / fix |
 |---|---|
@@ -240,7 +260,7 @@ python -m grader.translate_out --out grading_out --config config.yaml
 
 ---
 
-## 10. 命令速查 / Command Cheatsheet
+## 11. 命令速查 / Command Cheatsheet
 
 ```bash
 python -m grader.run_batch --rubric <评分标准.tex> --config config.yaml \

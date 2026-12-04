@@ -1,116 +1,83 @@
-# 手写物理实验报告批量批改器（grader）
+# Handwritten Lab Report Grading Agent
 
-> 📖 **使用说明（中英双语）见 [USAGE.md](USAGE.md)** —— 安装、配置、批改、复核台改分、多实验/多电脑合并、常见问题。
-> ⚡ **只想起步快，看 [QUICKSTART.md](QUICKSTART.md)** —— 四步上手，一页讲完。
+Grade scanned, handwritten student lab reports against your own marking scheme — per-point scores, evidence-linked judgments, bilingual feedback, and an interactive review site where every score can be checked against the original page and edited.
 
-扫描版手写实验报告（一人一个 PDF）× .tex 评分点文件 → 逐点评分、失分原因、总分与反馈报告。
-**模型无关**：任意视觉模型，只要挂在 OpenAI 兼容 API 或 Anthropic API 上即可。
+**The AI never invents the standard.** Your rubric (a plain-text `.tex` file you already use) drives every judgment; the model only finds evidence in the student's handwriting. Every uncertain judgment is flagged for you, and every score stays editable with a full audit trail.
 
-## 流程
+---
 
-```
-answers.tex ──解析──▶ 评分表 JSON（85 评分点，含标准答案/部分给分/评分总则）
-学生 PDF ──▶ 逐页图像 ──▶ ①页码定位（哪几页属于哪个任务）
-                          ②逐任务评分（相关页面 + 评分点 → JSON 判定）
-                          ③汇总：每人 JSON + Markdown 反馈 + 批量 CSV
-```
+## English
 
-## 安装
+### What it does
 
-```bash
-pip install -r grader/requirements.txt
-```
+- One scanned PDF per student → a score for each marking point, the reason behind every deduction, the total, and a **bilingual (Chinese/English) feedback document** for the student.
+- A local **review site**: search a student, click any point, and the original scanned page appears beside it — verify, filter, and **edit scores with notes**; totals, feedback, and the class spreadsheet update instantly.
+- **Model-agnostic**: any vision model behind an OpenAI-compatible API or Anthropic. Switching models is a config change; it can even follow your Codex CLI config automatically.
+- **Resumable**: interrupted runs pick up where they left off — already-graded students are skipped at zero cost.
+- **Multiple experiments in one workspace**, and results graded on **different computers merge with one command**.
 
-## 配置（换模型只改这里）
-
-复制 `config.example.yaml` 为 `config.yaml`：
-
-```yaml
-model:
-  provider: openai_compat        # openai_compat | anthropic | mock
-  base_url: https://api.moonshot.cn/v1    # OpenAI / DeepSeek / DashScope / vLLM / Ollama …均可
-  api_key_env: MOONSHOT_API_KEY           # 密钥放环境变量，不进配置文件
-  model: kimi-latest                      # 必须支持图像输入
-  params: {temperature: 0.2}
-grading:
-  image_max_side: 1600    # 页面图像长边 px，降低可省 token（建议 1200–1600 之间做准确率消融）
-  max_tokens: 8192
-  json_mode: true         # 端点不支持 json_object 时改 false（靠提示词约束 + 容错解析）
-```
+### Quick start
 
 ```bash
-export MOONSHOT_API_KEY=sk-...        # Windows: setx MOONSHOT_API_KEY sk-...
+# 1. Install (Windows: double-click deploy.bat · macOS/Linux:)
+bash deploy.sh
+
+# 2. Grade — pick your reports folder by number when prompted
+python -m grader.run_batch --rubric <your-marking-scheme>.tex --config config.yaml
+
+# 3. Review — search students, verify pages, edit scores
+python -m grader.serve --out grading_out --port 7100
+# → http://localhost:7100/review/
 ```
 
-## 运行
+Docs: **[QUICKSTART.md](QUICKSTART.md)** (one page) · **[USAGE.md](USAGE.md)** (full bilingual guide, incl. multi-computer merging, re-grading, strict/lenient modes, troubleshooting).
+
+### Repository layout
+
+```
+grader/            the agent (Python package: pipeline, providers, review site, prompts/)
+deploy.bat         one-command setup for Windows
+deploy.sh          one-command setup for macOS / Linux
+config.example.yaml  model + grading configuration (no secrets)
+USAGE.md           full user guide (bilingual)
+QUICKSTART.md      one-page quick start (bilingual)
+intro-5min-en.md   a ready-to-present 5-minute introduction script
+LICENSE            MIT
+```
+
+Your API key is read from an environment variable, a local `.env` file, or `~/.codex/auth.json` — never hard-coded. Student reports and grades never leave your machine; nothing is uploaded anywhere except the report pages you send to your chosen model API.
+
+---
+
+## 中文说明
+
+### 它能做什么
+
+- 一人一份手写报告扫描 PDF → 每个评分点的得分、失分原因、总分，以及给学生的**中英双语反馈文档**（先表扬优点 → 逐条失分点与修改建议 → 注意事项 → 鼓励结语）。
+- 本地**可视化复核台**：搜索学生、点击任意评分点，右侧直接显示原始报告页面；可筛选"只看扣分点 / 只看待复核"，**改分带备注**，总分、反馈文档、成绩表即时联动更新，原始分数永久保留。
+- **模型无关**：任何挂在 OpenAI 兼容 API 或 Anthropic 上的视觉模型（GPT、Claude、Kimi、DeepSeek、本地模型均可）；可配置为自动跟随 Codex CLI 的模型设置。
+- **断点续批**：中断后重跑同一条命令即可，已批学生自动跳过，不重复消耗。
+- 多实验共用工作区；**多台电脑批改的结果一条命令合并**到同一个复核台。
+
+### 快速上手
 
 ```bash
-# 交互模式：自动列出当前目录下所有含 PDF 的文件夹，输入序号选择
-python -m grader.run_batch --rubric answers.tex --config config.yaml
+# 1. 安装（Windows 双击 deploy.bat；macOS/Linux：）
+bash deploy.sh
 
-# 或直接指定文件夹（rubric 可以是 .tex 或预先解析好的 .json）
-python -m grader.run_batch --pdfs reports/ --rubric answers.tex --config config.yaml --out grading_out
+# 2. 批改 —— 出现文件夹列表时输序号选择
+python -m grader.run_batch --rubric <你的评分标准>.tex --config config.yaml
 
-# 重批某人：删掉其 json 或用 --overwrite
+# 3. 复核台 —— 搜索学生、核对原页、改分
+python -m grader.serve --out grading_out --port 7100
+# → http://localhost:7100/review/
 ```
 
-**多个实验共用同一个输出文件夹**：不同实验的报告放不同文件夹（如 `reports/`、`reports-Lab1/`），
-分别跑上面的命令即可——每份成绩会打上来源文件夹标签（JSON 里的 `source_dir`），
-页图按 `_work/<文件夹名>/<学生>/` 分开存放，互不覆盖。已批过的学生照旧自动跳过。
+详细文档：**[QUICKSTART.md](QUICKSTART.md)**（一页上手）· **[USAGE.md](USAGE.md)**（完整双语指南：多电脑合并、重批、从宽/从严、常见问题排查）。
 
-产物（`grading_out/`）：
+### 说明
 
-- `<学生>.md` —— 总分、分项得分、逐点给分 + 中文反馈、待人工复核清单（教师用）
-- `<学生>_feedback.md` —— 学生版反馈：先表扬优点 → 逐个失分点+修改建议 → 不扣分但需注意的点 → 鼓励结语
-- `<学生>.json` —— 结构化结果（每点得分/置信度/反馈/建议/页码映射/token 用量）
-- `batch_summary.csv` —— 全班总分与 token 用量一览（含来源文件夹列）
-- `review/` —— 可视化复核台（见下）
-
-## 可视化复核台
-
-批处理结束后自动生成 `grading_out/review/`。启动预览：
-
-```bash
-python -m http.server 7100 --directory grading_out
-```
-
-浏览器打开 `http://localhost:7100/review/`：顶部下拉框选择实验文件夹（或"全部实验"）→
-左侧选学生（"全部"视图下名字下方标注所属文件夹）→ 中间逐评分点（✅/⚠️/❌ 徽标、
-"只看扣分点"/"只看待复核"筛选）→ **点击任意扣分点，右侧即显示原始报告对应页面**，
-可翻页核对。
-
-## 从宽评分
-
-`grading.strictness: lenient`（默认）的核心口径：判据未被明确否证时倾向给分；
-部分给分按实际达到的最高档；数值与学生自己数据一致、方法正确即给分（ECF）；
-换形式呈现（算例在表格里）算满足。改 `strict: true` 切换从严口径。
-两种口径全文见 `grader/prompts/grade_task.txt` 的 `$leniency` 注入位。
-
-断点续批：已生成 `<学生>.json` 的会自动跳过。
-
-## 自定义提示词
-
-`grader/prompts/page_map.txt`（页码定位）与 `grade_task.txt`（逐点评分）是独立模板，
-`$变量` 占位，改提示词不需要动代码。评分标准原文、标准答案、评分总则由程序自动注入。
-
-## 接入其他模型
-
-- **OpenAI 兼容端点**（OpenAI / DeepSeek / Moonshot / Qwen / vLLM / Ollama / LM Studio…）：
-  `provider: openai_compat`，改 `base_url`、`api_key_env`、`model` 三项即可。
-- **Anthropic**：`provider: anthropic`，`model: claude-sonnet-4-...`，环境变量 `ANTHROPIC_API_KEY`。
-- **新增厂商**：在 `grader/providers.py` 实现 `chat(messages, json_mode, max_tokens) -> ChatResponse` 三个方法的类，
-  并在 `build_client()` 注册；流水线其余部分零改动。
-
-## 质量控制设计
-
-- 每个判定带 `high/medium/low` 置信度，非 high 全部进入"待人工复核清单"；
-- 模型未返回的评分点标记为 `score: null`，不会被静默漏批（批处理脚本校验点数为 85/满分 100）；
-- 单任务调用失败不中断整批，该任务标记待人工处理；
-- 成本：`image_max_side` 是主要杠杆；CSV 记录每生 token 用量，便于核算。
-
-## 已知边界
-
-- 页码定位失败时回退为"全部页面"（保证不丢分，代价是 token 上升）；
-- 目前按整页送图，未做页内区域裁剪（预留优化点）；
-- .tex 解析器针对"`\pt{}` 得分点 + `\mk{}` 任务头"的样式编写，其他样式的评分点文件需小改
-  `grader/rubric_parser.py`（结构 warnings 会打印在批处理开头）。
+- **AI 不制定评分标准**：评分点、分值、判据、标准答案全部来自教师自己的 `.tex` 文件，模型只负责在学生纸面上找证据；每个判定带置信度，存疑的自动进入人工复核队列。
+- API 密钥从环境变量、本地 `.env` 或 `~/.codex/auth.json` 读取，不写死在配置里；学生报告和成绩只存在你自己的电脑上。
+- 本仓库不含任何真实评分标准和学生数据；请按 [USAGE.md](USAGE.md) 第 3 节「评分标准 `.tex` 格式」编写自己的评分点文件（`\mk{}` 任务头 + `\pt{}` 评分点）。
+- 协议：MIT（见 [LICENSE](LICENSE)），教学用途可自由使用与修改。
